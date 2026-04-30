@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "author": "Kimathi Sedegah",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 240, "left": -200 },
+    { "type": "wokwi-breadboard", "id": "bb1", "top": 230, "left": 130 },
+    { 
+      "type": "wokwi-led", 
+      "id": "redLed", 
+      "top": 60, 
+      "left": 230,
+      "attrs": { "color": "red", "label": "RED_SIGNAL" }
+    },
+    { 
+      "type": "wokwi-led", 
+      "id": "yellowLed", 
+      "top": 120, 
+      "left": 230,
+      "attrs": { "color": "yellow", "label": "YELLOW_SIGNAL" }
+    },
+    { 
+      "type": "wokwi-led", 
+      "id": "greenLed", 
+      "top": 180, 
+      "left": 230,
+      "attrs": { "color": "green", "label": "GREEN_SIGNAL" }
+    },
+    { 
+      "type": "wokwi-led", 
+      "id": "street", 
+      "top": 120, 
+      "left": 400,
+      "attrs": { "color": "white", "label": "STREETLIGHT" }
+    },
+    { 
+      "type": "wokwi-pushbutton", 
+      "id": "btn_veh", 
+      "top": 400, 
+      "left": 150,
+      "attrs": { "color": "green", "label": "VEHICLE" }
+    },
+    { 
+      "type": "wokwi-pushbutton", 
+      "id": "btn_em", 
+      "top": 400, 
+      "left": 250,
+      "attrs": { "color": "red", "label": "EMERGENCY" }
+    },
+    { 
+      "type": "wokwi-pushbutton", 
+      "id": "btn_ped", 
+      "top": 400, 
+      "left": 350,
+      "attrs": { "color": "blue", "label": "PEDESTRIAN" }
+    },
+    { 
+      "type": "wokwi-buzzer", 
+      "id": "bz1", 
+      "top": 120, 
+      "left": 500,
+      "attrs": { "label": "SIREN" }
+    },
+    { 
+      "type": "wokwi-photoresistor-sensor", 
+      "id": "ldr", 
+      "top": 400, 
+      "left": 500
+    },
+    { 
+      "type": "wokwi-servo", 
+      "id": "gateServo", 
+      "top": 240, 
+      "left": 400, 
+      "attrs": { "label": "BARRIER_GATE" } 
+    }
+  ],
+  "connections": [
+    [ "uno:GND.1", "bb1:gnd.main.bottom", "black", [ "v0" ] ],
+    [ "uno:5V", "bb1:vcc.main.bottom", "red", [ "v0" ] ],
+    [ "bb1:gnd.main.bottom", "redLed:C", "black", [ "v0" ] ],
+    [ "bb1:gnd.main.bottom", "yellowLed:C", "black", [ "v0" ] ],
+    [ "bb1:gnd.main.bottom", "greenLed:C", "black", [ "v0" ] ],
+    [ "bb1:gnd.main.bottom", "street:C", "black", [ "v0" ] ],
+    [ "bb1:gnd.main.bottom", "bz1:2", "black", [ "v0" ] ],
+    [ "bb1:gnd.main.bottom", "btn_veh:2.l", "black", [ "v0" ] ],
+    [ "bb1:gnd.main.bottom", "btn_em:2.l", "black", [ "v0" ] ],
+    [ "bb1:gnd.main.bottom", "btn_ped:2.l", "black", [ "v0" ] ],
+    [ "bb1:gnd.main.bottom", "ldr:GND", "black", [ "v0" ] ],
+    [ "bb1:gnd.main.bottom", "gateServo:GND", "black", [ "v0" ] ],
+    [ "bb1:vcc.main.bottom", "ldr:VCC", "red", [ "v0" ] ],
+    [ "bb1:vcc.main.bottom", "gateServo:VCC", "red", [ "v0" ] ],
+    [ "uno:8", "redLed:A", "red", [ "v0" ] ],
+    [ "uno:9", "yellowLed:A", "yellow", [ "v0" ] ],
+    [ "uno:10", "greenLed:A", "green", [ "v0" ] ],
+    [ "uno:6", "street:A", "white", [ "v0" ] ],
+    [ "uno:11", "bz1:1", "orange", [ "v0" ] ],
+    [ "uno:5", "gateServo:PWM", "orange", [ "v0" ] ],
+    [ "uno:2", "btn_veh:1.l", "green", [ "v0" ] ],
+    [ "uno:4", "btn_em:1.l", "red", [ "v0" ] ],
+    [ "uno:3", "btn_ped:1.l", "blue", [ "v0" ] ],
+    [ "uno:A0", "ldr:AO", "blue", [ "v0" ] ]
+  ]
+}
